@@ -205,3 +205,47 @@ Issue 1 implementation is in progress.
 Application initialization, configuration loading, and basic logging have been manually tested.
 
 Automated tests and remaining integration features are pending.
+## Recommended Architecture (Issue #1)
+
+The planned service uses a Tally connector and a background notification service.
+
+### Automatic Voucher Watcher
+- Polls Tally HTTP/XML for new or modified Sales Invoices.
+- Detects Payment and Receipt Vouchers.
+- Triggers notifications when eligible changes are found.
+
+### Manual Notification Trigger
+- Allows notifications for specific vouchers.
+- Supports manual resending.
+- Uses mock mode for safe testing.
+
+### Background Notification Service
+- Validates recipients and prepares messages.
+- Processes notification jobs sequentially.
+- Prevents duplicate notifications.
+- Tracks delivery status and failures.
+
+## Key Practical Realities (Issue #2)
+
+### Tally XML Listener
+- Use the configured HTTP/XML endpoint.
+- Process Tally requests sequentially.
+- Check XML errors even when HTTP status is 200.
+
+### Phone Number Normalization
+- Validate customer phone numbers.
+- Normalize valid numbers to E.164 format.
+- Handle missing or invalid numbers safely.
+
+### WhatsApp Business Messaging
+- Use approved Utility templates where required.
+- Support mock and live provider modes.
+- Respect WhatsApp messaging requirements.
+
+### Idempotency and Delivery Tracking
+- Identify notifications using company, voucher type, voucher ID, and event type.
+- Persist notification records.
+- Prevent duplicate messages during retries.
+- Track notification delivery status.
+
+These sections document the planned architecture and implementation requirements. The corresponding integrations will be implemented in later development stages.
